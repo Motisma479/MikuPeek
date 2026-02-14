@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.8)
+set (CMAKE_CXX_STANDARD 20)
+add_compile_definitions(MIKU_PEEK_VERSION="0.0.0")
+
+project(miku)
+
+include_directories("Headers")
+
+set(PRECOMPILED_HEADER "Headers/pch.hpp")
+set(SOURCES
+    "Sources/main.cpp"
+
+    "Sources/RenderUtility/Color.cpp"
+)
+
+add_executable(${PROJECT_NAME} ${SOURCES})
+
+target_precompile_headers(${PROJECT_NAME} PRIVATE ${PRECOMPILED_HEADER})
