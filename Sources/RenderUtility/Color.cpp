@@ -1,6 +1,7 @@
 #include "pch.hpp"
 #include "RenderUtility/Color.hpp"
 #include <algorithm>
+#include <cmath>
 
 Color Color::MIKU_CYAN = { 134, 206, 203 };
 Color Color::MIKU_MAGENTA = { 226, 0, 128 };
@@ -47,7 +48,7 @@ Color Color::Create_HSV(s32 h_, s32 s_, s32 v_)
 	u8 b = 0;
 
 	if (s_ == 0) {
-		r = g = b = static_cast<u8>(lround((v_ * 255) * 0.01f));
+		r = g = b = static_cast<u8>(std::lround((v_ * 255) * 0.01f));
 		return{ r,g,b };
 	}
 
@@ -55,7 +56,7 @@ Color Color::Create_HSV(s32 h_, s32 s_, s32 v_)
 	int i;
 
 	__h = h_ / 60.f; // sector 0 to 5
-	i = static_cast<s32>(floor(__h));
+	i = static_cast<s32>(std::floor(__h));
 	f = __h - i; // fractional part of h
 	p = (v_ * 0.01f) * (1 - (s_ * 0.01f));
 	q = (v_ * 0.01f) * (1 - (s_ * 0.01f) * f);
@@ -63,34 +64,34 @@ Color Color::Create_HSV(s32 h_, s32 s_, s32 v_)
 
 	switch (i) {
 	case 0:
-		r = static_cast<u8>(lround((v_ * 255) * 0.01f));
-		g = static_cast<u8>(lround(t * 255));
-		b = static_cast<u8>(lround(p * 255));
+		r = static_cast<u8>(std::lround((v_ * 255) * 0.01f));
+		g = static_cast<u8>(std::lround(t * 255));
+		b = static_cast<u8>(std::lround(p * 255));
 		break;
 	case 1:
-		r = static_cast<u8>(lround(q * 255));
-		g = static_cast<u8>(lround((v_ * 255) * 0.01f));
-		b = static_cast<u8>(lround(p * 255));
+		r = static_cast<u8>(std::lround(q * 255));
+		g = static_cast<u8>(std::lround((v_ * 255) * 0.01f));
+		b = static_cast<u8>(std::lround(p * 255));
 		break;
 	case 2:
-		r = static_cast<u8>(lround(p * 255));
-		g = static_cast<u8>(lround((v_ * 255) * 0.01f));
-		b = static_cast<u8>(lround(t * 255));
+		r = static_cast<u8>(std::lround(p * 255));
+		g = static_cast<u8>(std::lround((v_ * 255) * 0.01f));
+		b = static_cast<u8>(std::lround(t * 255));
 		break;
 	case 3:
-		r = static_cast<u8>(lround(p * 255));
-		g = static_cast<u8>(lround(q * 255));
-		b = static_cast<u8>(lround((v_ * 255) * 0.01f));
+		r = static_cast<u8>(std::lround(p * 255));
+		g = static_cast<u8>(std::lround(q * 255));
+		b = static_cast<u8>(std::lround((v_ * 255) * 0.01f));
 		break;
 	case 4:
-		r = static_cast<u8>(lround(t * 255));
-		g = static_cast<u8>(lround(p * 255));
-		b = static_cast<u8>(lround((v_ * 255) * 0.01f));
+		r = static_cast<u8>(std::lround(t * 255));
+		g = static_cast<u8>(std::lround(p * 255));
+		b = static_cast<u8>(std::lround((v_ * 255) * 0.01f));
 		break;
 	default: // case 5:
-		r = static_cast<u8>(lround((v_ * 255) * 0.01f));
-		g = static_cast<u8>(lround(p * 255));
-		b = static_cast<u8>(lround(q * 255));
+		r = static_cast<u8>(std::lround((v_ * 255) * 0.01f));
+		g = static_cast<u8>(std::lround(p * 255));
+		b = static_cast<u8>(std::lround(q * 255));
 		break;
 	}
 	return{ r,g,b };
