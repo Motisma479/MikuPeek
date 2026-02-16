@@ -74,7 +74,7 @@ jobs:
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v6.0.0
       with:
-        name: build_${{ github.sha }}
+        name: build_${{ matrix.os }}_${{ matrix.c_compiler }}_${{ github.sha }}
         path: build/
 
 
