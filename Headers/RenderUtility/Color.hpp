@@ -12,7 +12,7 @@ struct Color
 	};
 
 	std::string String() const;
-
+	std::string Back() const;
 
 	static Color Create_RGBA(s32 r_, s32 g_, s32 b_);
 	static Color Create_HSV(s32 h_, s32 s_, s32 v_);

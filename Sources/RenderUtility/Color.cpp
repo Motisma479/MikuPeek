@@ -27,6 +27,10 @@ std::string Color::String() const
 	return "[" + std::to_string(static_cast<u32>(r)) + ", " + std::to_string(static_cast<u32>(g)) + ", " + std::to_string(static_cast<u32>(b)) + "]";
 }
 
+std::string Color::Back() const
+{
+	return "\033[48;2;" + std::to_string(r) + ";" + std::to_string(g) + ";" + std::to_string(b) + "m";	
+}
 
 Color Color::Create_RGBA(s32 r_, s32 g_, s32 b_)
 {
