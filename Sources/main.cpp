@@ -24,7 +24,7 @@ int main(int argc, char** argv)
 
 	App app;
 
-	app.Launch(0);
+	app.Launch(4);
 	
 	return 0;
 }
