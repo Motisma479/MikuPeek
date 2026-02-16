@@ -1,10 +1,12 @@
-#include "pch.hpp"
-#include "RenderUtility/Color.hpp"
-
+#include "App.hpp"
 
 #if defined(_MSC_VER) //&& defined(_DEBUG)
 #include <crtdbg.h>
 #endif
+
+#ifdef _WIN32
+#include <Windows.h>
+#endif 
 
 int main(int argc, char** argv)
 {
@@ -14,7 +16,15 @@ int main(int argc, char** argv)
 	//_CrtSetBreakAlloc(284);
 #endif
 
-	std::cout << Color::RED << "Hello World " << Color::DEFAULT << MIKU_PEEK_VERSION << "\n" << Color::RED.String();
+
+#ifdef _WIN32
+		SetConsoleOutputCP(CP_UTF8);
+		SetConsoleCP(CP_UTF8);
+#endif
+
+	App app;
+
+	app.Launch(0);
 	
 	return 0;
 }
