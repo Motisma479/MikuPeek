@@ -48,16 +48,16 @@ void App::Launch(u8 LaunchMode_) const
 		RenderVersion();
 		break;
 	case 4:
-		std::cout << Color::RED << "test " << Color::GREEN << "test " << Color::BLUE << "test\n"
-		<< Color::YELLOW << "test " << Color::CYAN << "test " << Color::MAGENTA << "test\n"
-		<< Color::ORANGE << "test " << Color::PURPLE << "test\n"
-		<< Color::WHITE << "test " << Color::BLACK << "test " << Color::GREY << "test\n"
-		<< Color::MIKU_CYAN << "test " << Color::MIKU_MAGENTA << "test " << Color::MIKU_GRAY << "test\n" << Color::DEFAULT;
-		std::cout << Color::RED.Back() << "test " << Color::GREEN.Back() << "test " << Color::BLUE.Back() << "test\n"
-			<< Color::YELLOW.Back() << "test " << Color::CYAN.Back() << "test " << Color::MAGENTA.Back() << "test\n"
-			<< Color::ORANGE.Back() << "test " << Color::PURPLE.Back() << "test\n"
-			<< Color::WHITE.Back() << "test " << Color::BLACK.Back() << "test " << Color::GREY.Back() << "test\n"
-			<< Color::MIKU_CYAN.Back() << "test " << Color::MIKU_MAGENTA.Back() << "test " << Color::MIKU_GRAY.Back() << "test\n" << Color::DEFAULT;
+		std::cout << Color::RED << "test " << Color::GREEN << "test " << Color::BLUE << "test" << Color::DEFAULT << "\n"
+		<< Color::YELLOW << "test " << Color::CYAN << "test " << Color::MAGENTA << "test" << Color::DEFAULT << "\n"
+		<< Color::ORANGE << "test " << Color::PURPLE << "test" << Color::DEFAULT << "\n"
+		<< Color::WHITE << "test " << Color::BLACK << "test " << Color::GREY << "test" << Color::DEFAULT << "\n"
+		<< Color::MIKU_CYAN << "test " << Color::MIKU_MAGENTA << "test " << Color::MIKU_GRAY << "test" << Color::DEFAULT << "\n";
+		std::cout << Color::RED.Back() << "test " << Color::GREEN.Back() << "test " << Color::BLUE.Back() << "test" << Color::DEFAULT << "\n"
+			<< Color::YELLOW.Back() << "test " << Color::CYAN.Back() << "test " << Color::MAGENTA.Back() << "test" << Color::DEFAULT << "\n"
+			<< Color::ORANGE.Back() << "test " << Color::PURPLE.Back() << "test" << Color::DEFAULT << "\n"
+			<< Color::WHITE.Back() << "test " << Color::BLACK.Back() << "test " << Color::GREY.Back() << "test" << Color::DEFAULT << "\n"
+			<< Color::MIKU_CYAN.Back() << "test " << Color::MIKU_MAGENTA.Back() << "test " << Color::MIKU_GRAY.Back() << "test" << Color::DEFAULT << "\n";
 
 		RenderHelp();
 		RenderVersion();
