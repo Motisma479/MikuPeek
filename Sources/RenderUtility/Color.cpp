@@ -2,6 +2,11 @@
 #include "RenderUtility/Color.hpp"
 #include <algorithm>
 
+Color Color::MIKU_CYAN = { 134, 206, 203 };
+Color Color::MIKU_MAGENTA = { 226, 0, 128 };
+Color Color::MIKU_GRAY = { 190,200,209 };
+
+
 Color Color::WHITE = { 255, 255, 255 };
 Color Color::GREY = { 128, 128, 128 };
 Color Color::BLACK = { 0,   0,   0 };

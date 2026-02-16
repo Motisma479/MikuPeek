@@ -18,6 +18,9 @@ struct Color
 	static Color Create_HSV(s32 h_, s32 s_, s32 v_);
 	static Color Create_RGB_Hex(s32 hex_);
 
+	static Color MIKU_CYAN;
+	static Color MIKU_MAGENTA;
+	static Color MIKU_GRAY;
 
 	static Color WHITE;
 	static Color BLACK;
