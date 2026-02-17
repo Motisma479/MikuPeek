@@ -39,9 +39,9 @@ void TerminalData::Get()
 
 		if (unicodeSupport)
 		{
-			unicodeSupport = t.find("linux") != std::string::npos
+			unicodeSupport = !(t.find("linux") != std::string::npos
 				|| t.find("dumb") != std::string::npos
-				|| t.find("vt100") != std::string::npos;
+				|| t.find("vt100") != std::string::npos);
 		}
 	}
 #endif
