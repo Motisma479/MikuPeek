@@ -1,7 +1,6 @@
 #include "pch.hpp"
 #include "RenderUtility/Color.hpp"
 #include <algorithm>
-#include <cmath>
 
 Color Color::MIKU_CYAN = { 134, 206, 203 };
 Color Color::MIKU_MAGENTA = { 226, 0, 128 };
