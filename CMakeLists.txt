@@ -15,6 +15,7 @@ set(SOURCES
 
     "Sources/RenderUtility/Color.cpp"
     "Sources/RenderUtility/LogoRender.cpp"
+    "Sources/RenderUtility/UserInterface.cpp"
 )
 
 add_executable(${PROJECT_NAME} ${SOURCES})
