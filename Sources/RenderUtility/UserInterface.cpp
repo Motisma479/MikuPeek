@@ -15,7 +15,7 @@ void UI::DrawHeader(const std::string& name_, const TerminalData& termData_)
 	}
 
 	std::string left(std::floor(halfLength), ' ');
-	std::string right(std::ceill(halfLength), ' ');
+	std::string right(std::ceil(halfLength), ' ');
 
 	Color text;
 	Color back;
