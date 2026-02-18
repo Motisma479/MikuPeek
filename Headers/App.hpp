@@ -6,7 +6,7 @@ public:
 	App();
 	void Launch(u8 launchMode_) const;
 private:
-	TerminalData termData;
+	TerminalData _termData;
 
 	void RenderHelp() const;
 	void RenderVersion() const;
