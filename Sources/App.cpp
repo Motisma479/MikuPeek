@@ -81,6 +81,15 @@ void App::RenderDebug() const
 	std::cout << "\nRendrer Logo no unicode no color:\n";
 	RenderLogoNoUnicodeNoColor();
 
+	std::cout << "\nRendrer Title:\n";
+	RenderTitle();
+
+	std::cout << "\nRendrer Title no color:\n";
+	RenderTitleNoColor();
+
+	std::cout << "\nRendrer Title no unicode no color:\n";
+	RenderTitleNoUnicodeNoColor();
+
 	std::cout << "\nRendrer Header:\n";
 	UI::DrawHeader("FOO", _termData);
 }
