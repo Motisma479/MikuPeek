@@ -1,5 +1,4 @@
 #pragma once
-#include "RenderUtility/TerminalData.hpp"
 
 class App
 {
@@ -11,4 +10,5 @@ private:
 
 	void RenderHelp() const;
 	void RenderVersion() const;
+	void RenderDebug() const;
 };

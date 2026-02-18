@@ -1,6 +1,5 @@
 #include "pch.hpp"
 #include "RenderUtility/LogoRender.hpp"
-#include "RenderUtility/Color.hpp"
 
 void RenderLogo()
 {
