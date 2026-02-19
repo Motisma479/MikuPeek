@@ -13,10 +13,6 @@ on:
           - Release
           - RelWithDebInfo
           - MinSizeRel
-        environment:
-          description: 'Environment to run tests against'
-          type: environment
-          required: true
         release:
           description: 'Create Release'
           required: false
@@ -26,19 +22,24 @@ on:
           required: false
           type: string
 jobs:
-  log-the-inputs:
+  pre-build:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - name: Log the Inputs
+        run: |
           echo "Build Type: $BUILDTYPE"
           echo "Environment: $ENVIRONMENT"
           echo "Release: $RELEASE"
           echo "Log level: $LEVEL"
         env:
           BUILDTYPE: ${{ inputs.buildType }}
-          ENVIRONMENT: ${{ inputs.environment }}
           RELEASE: ${{ inputs.release }}
           VERSION: ${{ inputs.version }}
+      
+      - name: Update version in CMakeLists.txt
+        run: |
+          sed 's/MIKU_PEEK_VERSION="[^"]*"/MIKU_PEEK_VERSION="${{ inputs.version }}"/' -i CMakeLists.txt
+          
   build:
     runs-on: ${{ matrix.os }}
 
@@ -48,25 +49,25 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            build_type: Release
+            build_type: ${{ inputs.buildType }}
             c_compiler: gcc
             cpp_compiler: g++
             generator: "Unix Makefiles"
 
           - os: ubuntu-latest
-            build_type: Release
+            build_type: ${{ inputs.buildType }}
             c_compiler: clang
             cpp_compiler: clang++
             generator: "Unix Makefiles"
 
           - os: macos-latest
-            build_type: Release
+            build_type: ${{ inputs.buildType }}
             c_compiler: clang
             cpp_compiler: clang++
             generator: "Unix Makefiles"
             
           - os: windows-latest
-            build_type: Release
+            build_type: ${{ inputs.buildType }}
             generator: "Visual Studio 17 2022"
             arch: x64
 
