@@ -9,9 +9,56 @@ App::App()
 	_termData.Get();
 }
 
-void App::Launch(u8 LaunchMode_) const
+void App::ParseArgs(s32 argc, char** argv)
 {
-	switch (LaunchMode_)
+	for (s32 i = 0; i < argc; i++)
+	{
+		std::string arg = argv[i];
+		if (arg == "-h" || arg == "--help")
+		{
+			_launchMode = 1;
+			break;
+		}
+
+		if (arg == "-v" || arg == "--version")
+		{
+			_launchMode = 2;
+			break;
+		}
+
+		if (arg == "-d" || arg == "--debug")
+		{
+			_launchMode = 4;
+			break;
+		}
+
+		if (arg == "-w" || arg == "--white")
+		{
+			_termData.colorSupport = false;
+		}
+
+		if (arg == "-u" || arg == "--unit")
+		{
+			if (i + 1 == argc)
+			{
+				std::cout << "no unit specified. using standard unit.";
+				continue;
+			}
+			std::string unitStr = argv[i + 1];
+			if (unitStr == "standard") _unit = 0;
+			else if (unitStr == "standard")_unit = 1;
+			else if (unitStr == "standard") _unit = 2;
+			else
+			{
+				std::cout << "incorect unit specified. using standard unit.";
+			}
+		}
+	}
+}
+
+void App::Launch() const
+{
+	switch (_launchMode)
 	{
 	case 0:
 		
@@ -36,8 +83,6 @@ void App::RenderHelp() const
 	//std::cout << Color::RED << "Hello World " << Color::DEFAULT << MIKU_PEEK_VERSION << "\n" << Color::RED.String();
 	std::cout << "usage: miku [option][arg] ...\nOptions:\n"
 		<< "-h        / --help            : Show the help menu (this).\n"
-		<< "-o <path> / --output <path>   : Write output to the specified path (defaults to the execution directory).\n"
-		<< "-r        / --realtime        : Will launch the tool in real-time mode.\n"
 		<< "-u <unit> / --unit <unit>     : Select units: standard (K), metric (\xc2\xb0\x43), imperial (\xc2\xb0\x46).\n"
 		<< "-v        / --version         : Show the tool version.\n"
 		<< "-w        / --white           : The tool wont use color."

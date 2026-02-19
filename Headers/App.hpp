@@ -4,9 +4,12 @@ class App
 {
 public:
 	App();
-	void Launch(u8 launchMode_) const;
+	void ParseArgs(s32 argc, char** argv);
+	void Launch() const;
 private:
 	TerminalData _termData;
+	u8 _launchMode = 0;
+	u8 _unit = 0;
 
 	void RenderHelp() const;
 	void RenderVersion() const;

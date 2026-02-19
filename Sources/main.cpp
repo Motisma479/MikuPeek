@@ -16,15 +16,14 @@ int main(int argc, char** argv)
 	//_CrtSetBreakAlloc(284);
 #endif
 
-
 #ifdef _WIN32
 		SetConsoleOutputCP(CP_UTF8);
 		SetConsoleCP(CP_UTF8);
 #endif
 
 	App app;
-
-	app.Launch(4);
+	app.ParseArgs(argc, argv);
+	app.Launch();
 	
 	return 0;
 }
