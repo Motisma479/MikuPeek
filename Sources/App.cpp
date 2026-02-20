@@ -4,9 +4,41 @@
 #include "RenderUtility/LogoRender.hpp"
 #include "RenderUtility/UserInterface.hpp"
 
-App::App()
+#include <format>
+
+App::App(s32 argc, char** argv)
 {
 	_termData.Get();
+	ParseArgs(argc, argv);
+	if (_launchMode == 0)
+	{
+		_cpu.Get();
+	}
+}
+
+void App::Launch() const
+{
+	switch (_launchMode)
+	{
+	case 0:
+		if (_termData.width <= 0)
+			FileRender();
+		else
+			NormalRender();
+
+		break;
+	case 1:
+		RenderHelp();
+		break;
+	case 2:
+		RenderVersion();
+		break;
+	case 4:
+		RenderDebug();
+		break;
+	default:
+		break;
+	}
 }
 
 void App::ParseArgs(s32 argc, char** argv)
@@ -53,28 +85,6 @@ void App::ParseArgs(s32 argc, char** argv)
 				std::cout << "incorect unit specified. using standard unit.";
 			}
 		}
-	}
-}
-
-void App::Launch() const
-{
-	switch (_launchMode)
-	{
-	case 0:
-		
-
-		break;
-	case 1:
-		RenderHelp();
-		break;
-	case 2:
-		RenderVersion();
-		break;
-	case 4:
-		RenderDebug();
-		break;
-	default:
-		break;
 	}
 }
 
@@ -137,4 +147,39 @@ void App::RenderDebug() const
 
 	std::cout << "\nRendrer Header:\n";
 	UI::DrawHeader("FOO", _termData);
+}
+
+void App::NormalRender() const
+{
+	if (!_termData.unicodeSupport)
+	{
+		RenderLogoNoUnicodeNoColor();
+		std::cout << '\n';
+		RenderTitleNoUnicodeNoColor();
+	}
+	else if (!_termData.colorSupport)
+	{
+ 		RenderLogoNoColor();
+		std::cout << '\n';
+		RenderTitleNoColor();
+	}	
+	else
+	{
+		RenderLogo();
+		std::cout << '\n';
+		RenderTitle();
+	}
+	
+
+	UI::DrawHeader("CPU", _termData);
+	std::cout << " name          : " << _cpu.name
+		<< "\n sockets       : " << _cpu.sockets
+		<< "\n physicalCores : " << _cpu.physicalCores
+		<< "\n logicalCores  : " << _cpu.logicalCores
+		<< "\n baseFrequency : " << (_cpu.baseFrequency >= 1000 ? std::format("{} GHz", (_cpu.baseFrequency / 1000.f)) : std::format("{} MHz", _cpu.baseFrequency)) << std::endl;
+}
+
+void App::FileRender() const
+{
+
 }
