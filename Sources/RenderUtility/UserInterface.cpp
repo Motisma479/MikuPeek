@@ -32,3 +32,28 @@ void UI::DrawHeader(const std::string& name_, const TerminalData& termData_)
 	std::cout << " " << text << back.Back() << left << name_ << right << Color::DEFAULT << " \n";
 
 }
+
+void UI::ReduceByteValue(uint64_t _value, float& _valueAsFloat, std::string& _unit)
+{
+	if (_value >= 1073741824)
+	{
+		_valueAsFloat = _value / 1073741824.f;
+		_unit = "GB";
+	}
+	else if (_value >= 1048576)
+	{
+		_valueAsFloat = _value / 1048576.f;
+		_unit = "MB";
+	}
+	else if (_value >= 1024)
+	{
+		_valueAsFloat = _value / 1024.f;
+		_unit = "KB";
+	}
+	else
+	{
+		//if you endup here you are using a potato
+		_valueAsFloat = _value;
+		_unit = "B";
+	}
+}
