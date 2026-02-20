@@ -1,5 +1,6 @@
 #pragma once
 #include "Core/CPUData.hpp"
+#include "Core/RAMData.hpp"
 
 class App
 {
@@ -12,6 +13,7 @@ private:
 	u8 _unit = 0;
 
 	CPUData _cpu;
+	RAMData _ram;
 
 	void ParseArgs(s32 argc, char** argv);
 	void RenderHelp() const;

@@ -4,5 +4,5 @@
 namespace UI
 {
 	void DrawHeader(const std::string& name_, const TerminalData& termData_);
-	void ReduceByteValue(uint64_t _value, float& _valueAsFloat, std::string& _unit);
+	void ReduceByteValue(u64 _value, f64& _valueAsf64, std::string& _unit);
 }

@@ -13,6 +13,7 @@ App::App(s32 argc, char** argv)
 	if (_launchMode == 0)
 	{
 		_cpu.Get();
+		_ram.Get();
 	}
 }
 
@@ -151,6 +152,9 @@ void App::RenderDebug() const
 
 void App::NormalRender() const
 {
+	std::string unit = "";
+	f64 transformedValue = 0;
+
 	if (!_termData.unicodeSupport)
 	{
 		RenderLogoNoUnicodeNoColor();
@@ -177,6 +181,14 @@ void App::NormalRender() const
 		<< "\n physicalCores : " << _cpu.physicalCores
 		<< "\n logicalCores  : " << _cpu.logicalCores
 		<< "\n baseFrequency : " << (_cpu.baseFrequency >= 1000 ? std::format("{} GHz", (_cpu.baseFrequency / 1000.f)) : std::format("{} MHz", _cpu.baseFrequency)) << std::endl;
+
+	UI::DrawHeader("RAM/Memory", _termData);
+	UI::ReduceByteValue(_ram.total, transformedValue, unit);
+	std::cout << std::format(" Total     : {} {}", transformedValue, unit);
+	UI::ReduceByteValue(_ram.total - _ram.available, transformedValue, unit);
+	std::cout << std::format("\n In use    : {} {}", transformedValue, unit);
+	UI::ReduceByteValue(_ram.available, transformedValue, unit);
+	std::cout << std::format("\n Available : {} {}", transformedValue, unit) << std::endl;
 }
 
 void App::FileRender() const
