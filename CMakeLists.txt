@@ -11,6 +11,7 @@ set(SOURCES
     "Sources/main.cpp"
     "Sources/App.cpp"
 
+    "Sources/Core/CPUData.cpp"
     "Sources/Core/TerminalData.cpp"
 
     "Sources/RenderUtility/Color.cpp"
