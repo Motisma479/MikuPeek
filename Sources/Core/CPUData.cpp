@@ -3,9 +3,6 @@
 
 #ifdef _WIN32
 
-#include <windows.h>
-#include <vector>
-
 void CPUData::Get()
 {
     int CPUInfo[4] = { -1 };
@@ -102,10 +99,9 @@ void CPUData::Get()
 }
 
 #else
-#include <fstream>
+
 #include <set>
 #include <utility>
-
 void CPUData::Get()
 {
     std::ifstream cpuinfo("/proc/cpuinfo");

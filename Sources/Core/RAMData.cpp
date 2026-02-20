@@ -3,8 +3,6 @@
 
 #ifdef _WIN32
 
-#include <Windows.h>
-
 void RAMData::Get()
 {
     MEMORYSTATUSEX mem;
@@ -17,7 +15,6 @@ void RAMData::Get()
 
 #else
 
-#include <fstream>
 #include <sstream>
 void RAMData::Get()
 {

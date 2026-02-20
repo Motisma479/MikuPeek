@@ -3,7 +3,6 @@
 
 #ifdef _WIN32
 
-#include "Windows.h"
 void DiskData::Get()
 {
     ULARGE_INTEGER freeBytesAvailable, totalBytes, freeBytes;

@@ -33,6 +33,28 @@ void UI::DrawHeader(const std::string& name_, const TerminalData& termData_)
 
 }
 
+void UI::DrawSeparator(const TerminalData& termData_)
+{
+	u32 length = 0;
+	if (termData_.width < MAX_HEADER_SIZE + 2)
+	{
+		length = (termData_.width - 2);
+	}
+	else
+	{
+		length = MAX_HEADER_SIZE;
+	}
+
+	if (termData_.unicodeSupport)
+	{
+		std::string str;
+		while (--length) str += "\xE2\x94\x80";
+		std::cout << " " << str << " \n";
+	}
+	else
+		std::cout << " " << std::string(length, '-') << " \n";
+}
+
 void UI::ReduceByteValue(u64 _value, f64& _valueAsf64, std::string& _unit)
 {
 	if (_value >= 1073741824)
