@@ -14,6 +14,7 @@ App::App(s32 argc, char** argv)
 	{
 		_cpu.Get();
 		_ram.Get();
+		_disk.Get();
 	}
 }
 
@@ -188,6 +189,14 @@ void App::NormalRender() const
 	UI::ReduceByteValue(_ram.total - _ram.available, transformedValue, unit);
 	std::cout << std::format("\n In use    : {} {}", transformedValue, unit);
 	UI::ReduceByteValue(_ram.available, transformedValue, unit);
+	std::cout << std::format("\n Available : {} {}", transformedValue, unit) << std::endl;
+
+	UI::DrawHeader("Disk", _termData);
+	UI::ReduceByteValue(_disk.total, transformedValue, unit);
+	std::cout << std::format(" Total     : {} {}", transformedValue, unit);
+	UI::ReduceByteValue(_disk.total - _disk.available, transformedValue, unit);
+	std::cout << std::format("\n In use    : {} {}", transformedValue, unit);
+	UI::ReduceByteValue(_disk.available, transformedValue, unit);
 	std::cout << std::format("\n Available : {} {}", transformedValue, unit) << std::endl;
 }
 
