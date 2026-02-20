@@ -12,6 +12,7 @@ set(SOURCES
     "Sources/App.cpp"
 
     "Sources/Core/CPUData.cpp"
+    "Sources/Core/DiskData.cpp"
     "Sources/Core/RAMData.cpp"
     "Sources/Core/TerminalData.cpp"
 
