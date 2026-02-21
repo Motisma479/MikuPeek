@@ -215,5 +215,39 @@ void App::NormalRender() const
 
 void App::FileRender() const
 {
+	std::cout << "{"
+	<< "\n  \"data\": {"
+	<< "\n    \"cpu\": {"
+	<< "\n      \"name\": \"" << _cpu.name
+	<< "\",\n      \"sockets\": " << _cpu.sockets
+	<< ",\n      \"physical_cores\": " << _cpu.physicalCores
+	<< ",\n      \"logical_cores\": " << _cpu.logicalCores
+	<< ",\n      \"base_frequency\": " << _cpu.baseFrequency
+	<< "\n    },"
+	<< "\n    \"ram\": {"
+	<< "\n      \"total\": " << _ram.total
+	<< ",\n      \"in_use\": " << _ram.total - _ram.available
+	<< ",\n      \"available\": " << _ram.available
+	<< "\n    },"
+	<< "\n    \"disk\": {"
+	<< "\n      \"total\": " << _disk.total
+	<< ",\n      \"in_use\": " << _disk.total - _disk.available
+	<< ",\n      \"available\": " << _disk.available
+	<< "\n    },"
+	<< "\n    \"gpu\": [";
 
+	for (int i = 0; i < _gpus.size(); ++i)
+	{
+		const GPUData& gpu = _gpus[i];
+		std::cout << "\n      {"
+			<< "\n        \"name\": \"" << gpu.name
+			<< "\",\n        \"dedicated_vram\": " << gpu.dedicatedVRAM
+			<< ",\n        \"shared_vram\": " << gpu.sharedVRAM
+			<< (i + 1 != _gpus.size() ? "\n      }," :"\n      }");
+	}
+
+	std::cout << "\n    ]"
+	<< "\n  },"
+	<< "\n  \"miku version\": \"" << MIKU_PEEK_VERSION
+	<< "\"\n}" << std::endl;
 }
