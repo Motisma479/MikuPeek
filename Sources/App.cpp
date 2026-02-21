@@ -201,16 +201,19 @@ void App::NormalRender() const
 	std::cout << std::format("\n Available : {} {}", transformedValue, unit) << std::endl;
 
 	UI::DrawHeader("GPU", _termData);
-	for (int i = 0; i < _gpus.size(); ++i)
-	{
-		const GPUData& gpu = _gpus[i];
-		std::cout << " name           : " << gpu.name;
-		UI::ReduceByteValue(gpu.dedicatedVRAM, transformedValue, unit);
-		std::cout << std::format("\n dedicated VRAM : {} {}", transformedValue, unit);
-		UI::ReduceByteValue(gpu.sharedVRAM, transformedValue, unit);
-		std::cout << std::format("\n shared VRAM    : {} {}", transformedValue, unit) << std::endl;
-		if (i + 1 != _gpus.size()) UI::DrawSeparator(_termData);
-	}
+	if (_gpus.size() != 0)
+		for (int i = 0; i < _gpus.size(); ++i)
+		{
+			const GPUData& gpu = _gpus[i];
+			std::cout << " name           : " << gpu.name;
+			UI::ReduceByteValue(gpu.dedicatedVRAM, transformedValue, unit);
+			std::cout << std::format("\n dedicated VRAM : {} {}", transformedValue, unit);
+			UI::ReduceByteValue(gpu.sharedVRAM, transformedValue, unit);
+			std::cout << std::format("\n shared VRAM    : {} {}", transformedValue, unit) << std::endl;
+			if (i + 1 != _gpus.size()) UI::DrawSeparator(_termData);
+		}
+	else
+		std::cout << " NO GPU DETECTED" << std::endl;
 }
 
 void App::FileRender() const
