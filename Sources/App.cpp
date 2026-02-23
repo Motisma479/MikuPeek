@@ -19,6 +19,7 @@ App::App(s32 argc, char** argv)
 	}
 }
 
+
 void App::Launch() const
 {
 	switch (_launchMode)
@@ -116,12 +117,12 @@ void App::RenderDebug() const
 	std::cout << "Color Test:\n    " << Color::RED << "test " << Color::GREEN << "test " << Color::BLUE << "test " << Color::DEFAULT << "\n    "
 		<< Color::YELLOW << "test " << Color::CYAN << "test " << Color::MAGENTA << "test " << Color::DEFAULT << "\n    "
 		<< Color::ORANGE << "test " << Color::PURPLE << "test " << Color::DEFAULT << "\n    "
-		<< Color::WHITE << "test " << Color::BLACK << "test " << Color::GREY << "test " << Color::DEFAULT << "\n    "
+		<< Color::WHITE << "test " << Color::BLACK << "test " << Color::GRAY << "test " << Color::DEFAULT << "\n    "
 		<< Color::MIKU_CYAN << "test " << Color::MIKU_MAGENTA << "test " << Color::MIKU_GRAY << "test " << Color::DEFAULT << "\n    "
 		<< Color::RED.Back() << "test " << Color::GREEN.Back() << "test " << Color::BLUE.Back() << "test " << Color::DEFAULT << "\n    "
 		<< Color::YELLOW.Back() << "test " << Color::CYAN.Back() << "test " << Color::MAGENTA.Back() << "test " << Color::DEFAULT << "\n    "
 		<< Color::ORANGE.Back() << "test " << Color::PURPLE.Back() << "test " << Color::DEFAULT << "\n    "
-		<< Color::WHITE.Back() << "test " << Color::BLACK.Back() << "test " << Color::GREY.Back() << "test " << Color::DEFAULT << "\n    "
+		<< Color::WHITE.Back() << "test " << Color::BLACK.Back() << "test " << Color::GRAY.Back() << "test " << Color::DEFAULT << "\n    "
 		<< Color::MIKU_CYAN.Back() << "test " << Color::MIKU_MAGENTA.Back() << "test " << Color::MIKU_GRAY.Back() << "test " << Color::DEFAULT << "\n" << std::endl;
 
 	std::cout << "Rendrer Help:\n";
@@ -186,19 +187,23 @@ void App::NormalRender() const
 
 	UI::DrawHeader("RAM/Memory", _termData);
 	UI::ReduceByteValue(_ram.total, transformedValue, unit);
-	std::cout << std::format(" Total     : {} {}", transformedValue, unit);
+	std::cout << std::format(" Total     : {:>7.3f} {}", transformedValue, unit);
 	UI::ReduceByteValue(_ram.total - _ram.available, transformedValue, unit);
-	std::cout << std::format("\n In use    : {} {}", transformedValue, unit);
+	std::cout << std::format("\n In use    : {:>7.3f} {}", transformedValue, unit);
 	UI::ReduceByteValue(_ram.available, transformedValue, unit);
-	std::cout << std::format("\n Available : {} {}", transformedValue, unit) << std::endl;
+	std::cout << std::format("\n Available : {:>7.3f} {}", transformedValue, unit) << std::endl;
+	UI::DrawSeparator(_termData);
+	UI::DrawProgressbar(_termData, _ram.total, _ram.available);
 
 	UI::DrawHeader("Disk", _termData);
 	UI::ReduceByteValue(_disk.total, transformedValue, unit);
-	std::cout << std::format(" Total     : {} {}", transformedValue, unit);
+	std::cout << std::format(" Total     : {:>7.3f} {}", transformedValue, unit);
 	UI::ReduceByteValue(_disk.total - _disk.available, transformedValue, unit);
-	std::cout << std::format("\n In use    : {} {}", transformedValue, unit);
+	std::cout << std::format("\n In use    : {:>7.3f} {}", transformedValue, unit);
 	UI::ReduceByteValue(_disk.available, transformedValue, unit);
-	std::cout << std::format("\n Available : {} {}", transformedValue, unit) << std::endl;
+	std::cout << std::format("\n Available : {:>7.3f} {}", transformedValue, unit) << std::endl;
+	UI::DrawSeparator(_termData);
+	UI::DrawProgressbar(_termData, _disk.total, _disk.available);
 
 	UI::DrawHeader("GPU", _termData);
 	if (_gpus.size() != 0)
@@ -207,9 +212,9 @@ void App::NormalRender() const
 			const GPUData& gpu = _gpus[i];
 			std::cout << " name           : " << gpu.name;
 			UI::ReduceByteValue(gpu.dedicatedVRAM, transformedValue, unit);
-			std::cout << std::format("\n dedicated VRAM : {} {}", transformedValue, unit);
+			std::cout << std::format("\n dedicated VRAM : {:>7.3f} {}", transformedValue, unit);
 			UI::ReduceByteValue(gpu.sharedVRAM, transformedValue, unit);
-			std::cout << std::format("\n shared VRAM    : {} {}", transformedValue, unit) << std::endl;
+			std::cout << std::format("\n shared VRAM    : {:>7.3f} {}", transformedValue, unit) << std::endl;
 			if (i + 1 != _gpus.size()) UI::DrawSeparator(_termData);
 		}
 	else
