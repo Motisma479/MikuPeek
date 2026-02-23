@@ -23,8 +23,9 @@ struct Color
 	static Color MIKU_GRAY;
 
 	static Color WHITE;
+	static Color GRAY;
+	static Color DARK_GRAY;
 	static Color BLACK;
-	static Color GREY;
 	static Color RED;
 	static Color GREEN;
 	static Color BLUE;

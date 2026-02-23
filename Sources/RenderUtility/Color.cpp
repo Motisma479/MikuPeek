@@ -8,7 +8,8 @@ Color Color::MIKU_GRAY = { 190,200,209 };
 
 
 Color Color::WHITE = { 255, 255, 255 };
-Color Color::GREY = { 128, 128, 128 };
+Color Color::GRAY = { 128, 128, 128 };
+Color Color::DARK_GRAY = { 50, 50, 50 };
 Color Color::BLACK = { 0,   0,   0 };
 Color Color::RED = { 255, 0,   0 };
 Color Color::GREEN = { 0,   255, 0 };
