@@ -117,12 +117,14 @@ void App::RenderDebug() const
 	std::cout << "Color Test:\n    " << Color::RED << "test " << Color::GREEN << "test " << Color::BLUE << "test " << Color::DEFAULT << "\n    "
 		<< Color::YELLOW << "test " << Color::CYAN << "test " << Color::MAGENTA << "test " << Color::DEFAULT << "\n    "
 		<< Color::ORANGE << "test " << Color::PURPLE << "test " << Color::DEFAULT << "\n    "
-		<< Color::WHITE << "test " << Color::BLACK << "test " << Color::GRAY << "test " << Color::DEFAULT << "\n    "
+		<< Color::WHITE << "test " << Color::GRAY << "test " << Color::DARK_GRAY << "test " << Color::DEFAULT << "\n    "
+		<< Color::BLACK << "test " << Color::DEFAULT << "\n    "
 		<< Color::MIKU_CYAN << "test " << Color::MIKU_MAGENTA << "test " << Color::MIKU_GRAY << "test " << Color::DEFAULT << "\n    "
 		<< Color::RED.Back() << "test " << Color::GREEN.Back() << "test " << Color::BLUE.Back() << "test " << Color::DEFAULT << "\n    "
 		<< Color::YELLOW.Back() << "test " << Color::CYAN.Back() << "test " << Color::MAGENTA.Back() << "test " << Color::DEFAULT << "\n    "
 		<< Color::ORANGE.Back() << "test " << Color::PURPLE.Back() << "test " << Color::DEFAULT << "\n    "
-		<< Color::WHITE.Back() << "test " << Color::BLACK.Back() << "test " << Color::GRAY.Back() << "test " << Color::DEFAULT << "\n    "
+		<< Color::WHITE.Back() << "test " << Color::GRAY.Back() << "test " << Color::DARK_GRAY.Back() << "test " << Color::DEFAULT << "\n    "
+		<< Color::BLACK.Back() << "test " << Color::DEFAULT << "\n    "
 		<< Color::MIKU_CYAN.Back() << "test " << Color::MIKU_MAGENTA.Back() << "test " << Color::MIKU_GRAY.Back() << "test " << Color::DEFAULT << "\n" << std::endl;
 
 	std::cout << "Rendrer Help:\n";
