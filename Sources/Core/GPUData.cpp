@@ -51,6 +51,7 @@ std::vector<GPUData> GPUData::GetAll()
 #else
 
 #include <filesystem>
+#include <sstream>
 std::vector<GPUData> GPUData::GetAll()
 {
     std::vector<GPUData> gpus;
