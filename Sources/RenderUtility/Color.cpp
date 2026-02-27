@@ -27,6 +27,11 @@ std::string Color::String() const
 	return "[" + std::to_string(static_cast<u32>(r)) + ", " + std::to_string(static_cast<u32>(g)) + ", " + std::to_string(static_cast<u32>(b)) + "]";
 }
 
+std::string Color::ColorStr() const
+{
+	return "\033[38;2;" + std::to_string(r) + ";" + std::to_string(g) + ";" + std::to_string(b) + "m";
+}
+
 std::string Color::Back() const
 {
 	return "\033[48;2;" + std::to_string(r) + ";" + std::to_string(g) + ";" + std::to_string(b) + "m";	

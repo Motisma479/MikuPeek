@@ -11,7 +11,10 @@ struct Color
 		u8 rgb[3];
 	};
 
+	//output a string with the format: [R,G,B]
 	std::string String() const;
+	//output a string in the format to add color to the terminal
+	std::string ColorStr() const;
 	std::string Back() const;
 
 	static Color Create_RGBA(s32 r_, s32 g_, s32 b_);
