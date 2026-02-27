@@ -164,7 +164,7 @@ void NetworkData::Get()
 
     if (getifaddrs(&ifaddr) == -1) {
         perror("getifaddrs");
-        return 1;
+        return;
     }
 
     std::string targetNetwork = GetUsedInterface();
