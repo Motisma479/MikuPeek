@@ -127,10 +127,13 @@ jobs:
       run: |
         ctest --test-dir "$BUILD_DIR" --output-on-failure -C ${{ matrix.build_type }}
 
+    - name: Shorten sha
+      uses: benjlevesque/short-sha@v3.0
+
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v6.0.0
       with:
-        name: build_${{ matrix.os }}_${{ matrix.c_compiler }}_${{ github.sha }}
+        name: build_${{ matrix.os }}_${{ matrix.c_compiler }}_${{ env.SHA }}
         path: build/
 
   post-build:
