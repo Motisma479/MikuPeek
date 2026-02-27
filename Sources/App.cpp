@@ -221,7 +221,17 @@ void App::NormalRender() const
 			if (i + 1 != _gpus.size()) UI::DrawSeparator(_termData);
 		}
 	else
-		std::cout << " NO GPU DETECTED" << std::endl;
+	{
+		if (_termData.unicodeSupport)
+		{
+			if(_termData.colorSupport)
+				std::cout << " "  << Color::YELLOW << "\xF0\x9F\x99\xBC \xF0\x9F\x99\xBC \xF0\x9F\x99\xBC  NO GPU DETECTED \xF0\x9F\x99\xBC \xF0\x9F\x99\xBC \xF0\x9F\x99\xBC" << Color::DEFAULT << std::endl;
+			else
+ 				std::cout << " \xF0\x9F\x99\xBC \xF0\x9F\x99\xBC \xF0\x9F\x99\xBC  NO GPU DETECTED \xF0\x9F\x99\xBC \xF0\x9F\x99\xBC \xF0\x9F\x99\xBC" << std::endl;
+		}
+		else
+			std::cout << " NO GPU DETECTED" << std::endl;
+	}
 
 	UI::DrawHeader("Network", _termData);
 	std::cout << " name            : " << _net.name
