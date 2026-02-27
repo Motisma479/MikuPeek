@@ -6,6 +6,7 @@
 
 //used mainly for the data read
 #ifdef _WIN32
+#include <winSock2.h>
 #include <windows.h>
 #else
 #include <fstream>

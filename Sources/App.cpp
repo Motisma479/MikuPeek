@@ -16,6 +16,7 @@ App::App(s32 argc, char** argv)
 		_ram.Get();
 		_disk.Get();
 		_gpus = GPUData::GetAll();
+		_net.Get();
 	}
 }
 
@@ -221,6 +222,17 @@ void App::NormalRender() const
 		}
 	else
 		std::cout << " NO GPU DETECTED" << std::endl;
+
+	UI::DrawHeader("Network", _termData);
+	std::cout << " name            : " << _net.name
+		<< "\n adapter name    : " << _net.adapterName
+		<< "\n dns name        : " << _net.dnsName
+		<< "\n connection type : " << _net.type << "\n";
+	
+	std::cout << " " << UI::AddPadding("ipv6 address    : ", _termData) << _net.ipv6Address
+		<< "\n " << UI::AddPadding("ipv4 address    : ", _termData) << _net.ipv4Address
+		<< "\n " << UI::AddPadding("subnet mask     : ", _termData) << _net.subnetMask
+		<< "\n " << UI::AddPadding("default gateway : ", _termData) << _net.defaultGateway << std::endl;
 }
 
 void App::FileRender() const
@@ -256,7 +268,16 @@ void App::FileRender() const
 			<< (i + 1 != _gpus.size() ? "\n      }," :"\n      }");
 	}
 
-	std::cout << "\n    ]"
+	std::cout << "\n    ],\n    \"network\": {"
+	<< "\n      \"name\": \"" << _net.name
+	<< "\"\n      \"adapter_name\": \"" << _net.adapterName
+	<< "\"\n      \"dns_name\": \"" << _net.adapterName
+	<< "\"\n      \"connection_type\": \"" << _net.type
+	<< "\"\n      \"ipv6\": \"" << _net.ipv6Address
+	<< "\"\n      \"ipv4\": \"" << _net.ipv4Address
+	<< "\"\n      \"subnet_mask\": \"" << _net.subnetMask
+	<< "\"\n      \"default_gateway\": \"" << _net.defaultGateway
+	<< "\"\n    }"
 	<< "\n  },"
 	<< "\n  \"miku version\": \"" << MIKU_PEEK_VERSION
 	<< "\"\n}" << std::endl;

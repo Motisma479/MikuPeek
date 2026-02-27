@@ -1,0 +1,140 @@
+#include "pch.hpp"
+#include "Core/NetworkData.hpp"
+
+#ifdef _WIN32
+#include <netioapi.h>
+#include <iphlpapi.h>
+#include <WS2tcpip.h>
+#include <wlanapi.h>
+#pragma comment(lib, "wlanapi.lib")
+#pragma comment(lib, "iphlpapi.lib")
+#pragma comment(lib, "Ws2_32.lib")
+
+NET_IFINDEX GetActiveInterfaceIndex() {
+    sockaddr_in dest{};
+    dest.sin_family = AF_INET;
+    inet_pton(AF_INET, "8.8.8.8", &dest.sin_addr); // any public IP works
+
+    NET_IFINDEX index = 0;
+    if (GetBestInterfaceEx((sockaddr*)&dest, &index) == NO_ERROR) {
+        return index;
+    }
+    return 0;
+}
+
+void NetworkData::Get()
+{
+    auto WideToUTF8 = [](const wchar_t* wstr)
+        {
+            if (!wstr) return std::string();
+            int size = WideCharToMultiByte(CP_UTF8, 0, wstr, -1, nullptr, 0, nullptr, nullptr);
+            std::string result(size - 1, 0);
+            WideCharToMultiByte(CP_UTF8, 0, wstr, -1, result.data(), size, nullptr, nullptr);
+            return result;
+        };
+
+
+    NET_IFINDEX activeIndex = GetActiveInterfaceIndex();
+    if (activeIndex == 0) return;
+
+    ULONG size = 0;
+    ULONG flags = GAA_FLAG_INCLUDE_PREFIX | GAA_FLAG_INCLUDE_GATEWAYS | GAA_FLAG_INCLUDE_ALL_INTERFACES | GAA_FLAG_SKIP_DNS_SERVER | GAA_FLAG_SKIP_MULTICAST;
+    GetAdaptersAddresses(AF_UNSPEC, flags, nullptr, nullptr, &size);
+    auto* adapters = (IP_ADAPTER_ADDRESSES*)malloc(size);
+
+    if (GetAdaptersAddresses(AF_UNSPEC, flags, nullptr, adapters, &size) == NO_ERROR) {
+        for (auto* a = adapters; a; a = a->Next) {
+            if (a->IfIndex == activeIndex || a->Ipv6IfIndex == activeIndex) {
+
+                for (auto* ua = a->FirstUnicastAddress; ua; ua = ua->Next) {
+                    if (!ua->Address.lpSockaddr) continue;
+                    int family = ua->Address.lpSockaddr->sa_family;
+
+                    if (family == AF_INET) {
+                        wchar_t ip[INET_ADDRSTRLEN];
+                        InetNtopW(AF_INET, &((sockaddr_in*)ua->Address.lpSockaddr)->sin_addr, ip, INET_ADDRSTRLEN);
+
+                        ipv4Address = WideToUTF8(ip);
+
+                    
+                        DWORD mask = (ua->OnLinkPrefixLength == 0 ? 0 : htonl(0xFFFFFFFF << (32 - ua->OnLinkPrefixLength)));
+                        IN_ADDR in;
+                        in.S_un.S_addr = mask;
+
+                        wchar_t maskStr[INET_ADDRSTRLEN];
+                        InetNtopW(AF_INET, &in, maskStr, INET_ADDRSTRLEN);
+
+                        subnetMask = WideToUTF8(maskStr);
+
+                    }
+                    else if (family == AF_INET6) {
+                        wchar_t ip[INET6_ADDRSTRLEN];
+                        InetNtopW(AF_INET6, &((sockaddr_in6*)ua->Address.lpSockaddr)->sin6_addr, ip, INET6_ADDRSTRLEN);
+                        
+                        ipv6Address = WideToUTF8(ip);
+                    }
+                   
+                }
+                
+                for (auto* ga = a->FirstGatewayAddress; ga; ga = ga->Next) {
+                    if (!ga->Address.lpSockaddr) continue;
+                    int family = ga->Address.lpSockaddr->sa_family;
+
+                    if (family == AF_INET) {
+                        wchar_t ip[INET_ADDRSTRLEN];
+                        InetNtopW(AF_INET, &((sockaddr_in*)ga->Address.lpSockaddr)->sin_addr, ip, INET_ADDRSTRLEN);
+
+                        defaultGateway = WideToUTF8(ip);
+
+                    }
+                }
+
+                name = WideToUTF8(a->Description);
+                adapterName = WideToUTF8(a->FriendlyName);
+
+                if (a->DnsSuffix)
+                    dnsName = WideToUTF8(a->DnsSuffix);
+
+
+                //type is incorrect and need to be assigned with something else.
+                switch (a->IfType) {
+                case IF_TYPE_ETHERNET_CSMACD: type = "Ethernet"; break;
+                case IF_TYPE_IEEE80211:       type = "Wi-Fi"; break;
+                case IF_TYPE_PPP:             type = "VPN / PPP"; break;
+                case IF_TYPE_TUNNEL:          type = "Tunnel"; break;
+                default:                      type = "Other";
+                }
+            }
+        }
+    }
+
+    free(adapters);
+    /*
+    PMIB_IF_TABLE2 table;
+    GetIfTable2(&table);
+
+    for (ULONG i = 0; i < table->NumEntries; i++) {
+        auto& row = table->Table[i];
+        if (row.InterfaceIndex != activeIndex) continue;
+        //data since boot time
+        std::wcout << row.Alias
+            << L" RX=" << row.InOctets
+            << L" TX=" << row.OutOctets << std::endl;
+
+        //data limit
+        row.ReceiveLinkSpeed;
+        row.TransmitLinkSpeed;
+    }
+
+    FreeMibTable(table);
+    */
+}
+
+#else
+//send receive -> /proc/net/dev
+void NetworkData::Get()
+{
+
+}
+
+#endif
