@@ -57,36 +57,36 @@ void UI::DrawSeparator(const TerminalData& termData_)
 		std::cout << " " << std::string(length, '-') << " \n";
 }
 
-void UI::ReduceByteValue(u64 _value, f64& _valueAsf64, std::string& _unit)
+void UI::ReduceByteValue(u64 value_, f64& valueAsf64_, std::string& unit_)
 {
-	if (_value >= 1073741824)
+	if (value_ >= 1073741824)
 	{
-		_valueAsf64 = _value / 1073741824.f;
-		_unit = "GB";
+		valueAsf64_ = value_ / 1073741824.f;
+		unit_ = "GB";
 	}
-	else if (_value >= 1048576)
+	else if (value_ >= 1048576)
 	{
-		_valueAsf64 = _value / 1048576.f;
-		_unit = "MB";
+		valueAsf64_ = value_ / 1048576.f;
+		unit_ = "MB";
 	}
-	else if (_value >= 1024)
+	else if (value_ >= 1024)
 	{
-		_valueAsf64 = _value / 1024.f;
-		_unit = "KB";
+		valueAsf64_ = value_ / 1024.f;
+		unit_ = "KB";
 	}
 	else
 	{
 		//if you endup here you are using a potato
-		_valueAsf64 = _value;
-		_unit = "B";
+		valueAsf64_ = value_;
+		unit_ = "B";
 	}
 }
 
-void UI::DrawProgressbar(const TerminalData & termData_, u64 total, u64 free)
+void UI::DrawProgressbar(const TerminalData & termData_, u64 total_, u64 free_)
 {
-	u64 used = total - free;
-	f32 freePercent = free * 100.f / total;
-	f32 usedPercent = used * 100.f / total;
+	u64 used = total_ - free_;
+	f32 freePercent = free_ * 100.f / total_;
+	f32 usedPercent = used * 100.f / total_;
 
 	u32 len = 20;
 	std::string result;
@@ -120,4 +120,23 @@ void UI::DrawProgressbar(const TerminalData & termData_, u64 total, u64 free)
 		std::cout << " |" << result << "|\n";
 	}
 	std::cout << std::format(" free: {:>5.2f}%\n used: {:>5.2f}%\n", freePercent, usedPercent);
+}
+
+std::string UI::AddPadding(const std::string& text_, const TerminalData& termData_)
+{
+	if (termData_.unicodeSupport)
+	{
+		if (termData_.colorSupport)
+		{
+			return Color::MIKU_GRAY.ColorStr() + "\xe2\x96\x8c" + Color::DEFAULT + text_;
+		}
+		else
+		{
+			return "\xe2\x96\x8c" + text_;
+		}
+	}
+	else
+	{
+		return " " + text_;
+	}
 }
