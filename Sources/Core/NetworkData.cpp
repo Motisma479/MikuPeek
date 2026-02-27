@@ -131,10 +131,86 @@ void NetworkData::Get()
 }
 
 #else
-//send receive -> /proc/net/dev
+
+#include <ifaddrs.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+
+#include <sstream>
+
+std::string GetUsedInterface() {
+    std::ifstream file("/proc/net/route");
+    std::string line;
+
+    while (std::getline(file, line)) {
+        std::istringstream iss(line);
+        std::string iface;
+        unsigned long dest;
+
+        iss >> iface >> std::hex >> dest;
+        if (dest == 0) {   // default route
+            file.close();
+            return iface;
+        }
+    }
+    file.close();
+    return "";
+}
+
 void NetworkData::Get()
 {
+    struct ifaddrs* ifaddr, * ifa;
 
+    if (getifaddrs(&ifaddr) == -1) {
+        perror("getifaddrs");
+        return 1;
+    }
+
+    std::string targetNetwork = GetUsedInterface();
+
+    for (ifa = ifaddr; ifa != nullptr; ifa = ifa->ifa_next) {
+        if (!ifa->ifa_addr) continue;
+        if (ifa->ifa_name != targetNetwork) continue;
+
+        std::cout << "Interface: " << ifa->ifa_name << "\n";
+
+        int family = ifa->ifa_addr->sa_family;
+
+        if (family == AF_INET) {
+            char addr[INET_ADDRSTRLEN];
+            char netmask[INET_ADDRSTRLEN];
+
+            inet_ntop(AF_INET,
+                &((struct sockaddr_in*)ifa->ifa_addr)->sin_addr,
+                addr, INET_ADDRSTRLEN);
+
+            inet_ntop(AF_INET,
+                &((struct sockaddr_in*)ifa->ifa_netmask)->sin_addr,
+                netmask, INET_ADDRSTRLEN);
+
+            ipv4Address = addr;
+            subnetMask = netmask;
+        }
+
+        if (family == AF_INET6) {
+            char addr[INET6_ADDRSTRLEN];
+
+            inet_ntop(AF_INET6,
+                &((struct sockaddr_in6*)ifa->ifa_addr)->sin6_addr,
+                addr, INET6_ADDRSTRLEN);
+
+            ipv6Address = addr;
+        }
+
+        if (type.length() == 0)
+        {
+           //like for windows i am not sure of this.
+           type = ((ifa->ifa_flags & IN_LOOPBACKNET) ? "Loopback" : "Ethernet/WiFi");
+        }
+    }
+
+    freeifaddrs(ifaddr);
 }
 
 #endif
