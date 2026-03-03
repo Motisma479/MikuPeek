@@ -215,12 +215,13 @@ void NetworkData::Get()
 
     // /usr/share/misc/pci.ids
 
-    std::filesystem::path filePath = "\\sys\\class\\net";
-    filePath /= targetNetwork;
+    std::filesystem::path filePath = "/";
+    filePath = filePath / "sys" / "class" / "net" / targetNetwork / "device";
+    filePath.make_preferred();
 
-    if (!std::filesystem::exists(filePath / "device\\device"))
+    if (!std::filesystem::exists(filePath / "device"))
     {
-        std::cout << "no path to device found at " << filePath / "device\\device";
+        std::cout << "no path to device found at " << filePath / "device";
         return;
     }
 
@@ -228,12 +229,12 @@ void NetworkData::Get()
     std::string vendorId = "";
 
     // /sys/class/net/ + targetNetwork + /device/device
-    std::ifstream file(filePath / "device\\device");
+    std::ifstream file(filePath / "device");
     std::getline(file, deviceId);
     file.close();
 
     // /sys/class/net/ + targetNetwork + /device/vendor
-    file.open(filePath / "device\\vendor");
+    file.open(filePath / "vendor");
     std::getline(file, vendorId);
     file.close();
 
