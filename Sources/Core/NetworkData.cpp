@@ -204,8 +204,8 @@ void NetworkData::Get()
 
         if (type.length() == 0)
         {
-           //like for windows i am not sure of this.
-           type = ((ifa->ifa_flags & IN_LOOPBACKNET) ? "Loopback" : "Ethernet/WiFi");
+            //like for windows i am not sure of this.
+            type = ((ifa->ifa_flags & IN_LOOPBACKNET) ? "Loopback" : "Ethernet/WiFi");
         }
     }
 
@@ -238,7 +238,7 @@ void NetworkData::Get()
     std::getline(file, vendorId);
     file.close();
 
-    filePath = "/"; 
+    filePath = "/";
     filePath = filePath / "usr/share/misc/pci.ids";
     filePath.make_preferred();
 
@@ -315,5 +315,5 @@ void NetworkData::Get()
             break;
         }
     }
-
+}
 #endif
