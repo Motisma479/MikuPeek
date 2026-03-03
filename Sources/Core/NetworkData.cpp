@@ -136,6 +136,7 @@ void NetworkData::Get()
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
+#include <libudev.h>
 
 #include <sstream>
 #include <filesystem>
@@ -287,6 +288,47 @@ void NetworkData::Get()
 
     std::cout << "deviceId: " << deviceId << " vendorId: " << vendorId << std::endl;
     std::cout << "vendor name: " << vendorName << " device name: " << deviceName << std::endl;
+
+    struct udev* udev = udev_new();
+    if (!udev) {
+        std::cerr << "udev_new failed\n";
+        return 1;
+    }
+
+    // Get the net device
+    struct udev_device* netdev =
+        udev_device_new_from_subsystem_sysname(udev, "net", targetNetwork.c_str());
+    if (!netdev) {
+        std::cerr << "net device not found\n";
+        udev_unref(udev);
+        return 1;
+    }
+
+    // Walk up to the parent PCI device
+    struct udev_device* pcidev =
+        udev_device_get_parent_with_subsystem_devtype(
+            netdev, "pci", nullptr);
+
+    if (!pcidev) {
+        std::cerr << "no PCI parent (not a PCI NIC)\n";
+        udev_device_unref(netdev);
+        udev_unref(udev);
+        return 1;
+    }
+
+    const char* vendor = udev_device_get_sysattr_value(pcidev, "vendor");
+    const char* device = udev_device_get_sysattr_value(pcidev, "device");
+
+    if (vendor && device) {
+        std::cout << "vendor=" << vendor << "\n";
+        std::cout << "device=" << device << "\n";
+    }
+    else {
+        std::cerr << "PCI IDs missing\n";
+    }
+
+    udev_device_unref(netdev);
+    udev_unref(udev);
 }
 
 #endif
