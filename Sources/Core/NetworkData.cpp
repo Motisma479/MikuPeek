@@ -174,8 +174,6 @@ void NetworkData::Get()
         if (!ifa->ifa_addr) continue;
         if (ifa->ifa_name != targetNetwork) continue;
 
-        std::cout << "Interface: " << ifa->ifa_name << "\n";
-
         int family = ifa->ifa_addr->sa_family;
 
         if (family == AF_INET) {
@@ -222,7 +220,7 @@ void NetworkData::Get()
 
     if (!std::filesystem::exists(filePath / "device\\device"))
     {
-        std::cout << "no path to device found";
+        std::cout << "no path to device found at " << filePath / "device\\device";
         return;
     }
 
