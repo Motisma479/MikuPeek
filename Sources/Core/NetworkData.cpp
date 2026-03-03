@@ -138,6 +138,7 @@ void NetworkData::Get()
 #include <sys/socket.h>
 
 #include <sstream>
+#include <filesystem>
 
 std::string GetUsedInterface() {
     std::ifstream file("/proc/net/route");
@@ -211,6 +212,34 @@ void NetworkData::Get()
     }
 
     freeifaddrs(ifaddr);
+
+    //use this to get name 
+
+    // /usr/share/misc/pci.ids
+
+    std::filesystem::path filePath = "\\sys\\class\\net";
+    filePath /= targetNetwork;
+
+    if (!std::filesystem::exists(filePath / "device\\device"))
+    {
+        std::cout << "no path to device found";
+        return;
+    }
+
+    std::string deviceId = "";
+    std::string vendorId = "";
+
+    // /sys/class/net/ + targetNetwork + /device/device
+    std::ifstream file(filePath / "device\\device");
+    std::getline(file, deviceId);
+    file.close();
+
+    // /sys/class/net/ + targetNetwork + /device/vendor
+    file.open(filePath / "device\\vendor");
+    std::getline(file, vendorId);
+    file.close();
+
+    std::cout << "deviceId: " << deviceId << " vendorId: " << vendorId << std::endl;
 }
 
 #endif
