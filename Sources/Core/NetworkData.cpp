@@ -225,8 +225,8 @@ void NetworkData::Get()
         return;
     }
 
-    std::string deviceId = "";
     std::string vendorId = "";
+    std::string deviceId = "";
 
     // /sys/class/net/ + targetNetwork + /device/device
     std::ifstream file(filePath / "device");
@@ -252,17 +252,12 @@ void NetworkData::Get()
     std::string deviceName = "";
 
     file.open(filePath);
-    std::string cpVendorId;
-    if (vendorId[0] == '0' && vendorId[1] == 'x')
-    {
-        cpVendorId = vendorId.substr(2);
-    }
     std::string line = "";
     while (std::getline(file, line))
     {
-        if (line.length() < cpVendorId.length()) continue;
+        if (line.length() < (vendorId.length() - 2)) continue;
         if (line[0] == '#') continue;
-        if (line[0] == cpVendorId[0] && line[1] == cpVendorId[1] && line[2] == cpVendorId[2] && line[3] == cpVendorId[3])
+        if (line[0] == vendorId[2] && line[1] == vendorId[3] && line[2] == vendorId[4] && line[3] == vendorId[5])
         {
             int i = 4;
             while (line[i] == ' ') i++;
@@ -270,10 +265,27 @@ void NetworkData::Get()
             break;
         }
     }
+    while (std::getline(file, line))
+    {
+        if (line.length() < (deviceId.length() - 1)) continue;
+        if (line[0] == '#') continue;
+        if (line[0] != '\t')
+        {
+            deviceName = "ERROR";
+            break;
+        }
+        if (line[1] == deviceId[2] && line[2] == deviceId[3] && line[3] == deviceId[4] && line[4] == deviceId[5])
+        {
+            int i = 5;
+            while (line[i] == ' ') i++;
+            deviceName = line.substr(i);
+            break;
+        }
+    }
     file.close();
 
     std::cout << "deviceId: " << deviceId << " vendorId: " << vendorId << std::endl;
-    std::cout << "vendor name: " << vendorName << std::endl;
+    std::cout << "vendor name: " << vendorName << " device name: " << deviceName << std::endl;
 }
 
 #endif
