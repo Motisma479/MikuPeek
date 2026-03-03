@@ -294,25 +294,22 @@ void NetworkData::Get()
     std::filesystem::path dev_path = std::filesystem::read_symlink("/sys/class/net/" + targetNetwork + "/device");
     std::filesystem::path current = std::filesystem::absolute(dev_path);
 
-    // Walk up until we find a PCI device
-    while (true) {
-        if (std::filesystem::exists(current / "vendor") && std::filesystem::exists(current / "device")) {
-            // Read vendor
-            std::ifstream vendor_file(current / "vendor");
-            std::ifstream device_file(current / "device");
-            std::string vendor, device;
-            std::getline(vendor_file, vendor);
-            std::getline(device_file, device);
-            std::cout << "vendor=" << vendor << "\n";
-            std::cout << "device=" << device << "\n";
-            break;
-        }
+    std::map<std::string, std::vector<std::filesystem::path>> symlinks;
 
-        if (current.has_parent_path())
-            current = current.parent_path();
-        else {
-            std::cerr << "PCI device not found\n";
-            break;
+    for (auto& entry : std::filesystem::recursive_directory_iterator(current)) {
+        if (std::filesystem::is_symlink(entry.symlink_status())) {
+            std::string name = entry.path().filename().string();
+            symlinks[name].push_back(entry.path());
+        }
+    }
+
+    // Print only names that have duplicates
+    for (const auto& [name, paths] : symlinks) {
+        if (paths.size() > 1) {
+            std::cout << "Symlinks named '" << name << "':\n";
+            for (const auto& p : paths) {
+                std::cout << "  " << p << " -> " << std::filesystem::read_symlink(p) << "\n";
+            }
         }
     }
 }
