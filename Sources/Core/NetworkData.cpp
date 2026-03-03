@@ -136,7 +136,6 @@ void NetworkData::Get()
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
-#include <libudev.h>
 
 #include <sstream>
 #include <filesystem>
