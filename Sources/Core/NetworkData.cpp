@@ -216,7 +216,7 @@ void NetworkData::Get()
     // /usr/share/misc/pci.ids
 
     std::filesystem::path filePath = "/";
-    filePath = filePath / "sys" / "class" / "net" / targetNetwork / "device";
+    filePath = filePath / "sys/class/net" / targetNetwork / "device";
     filePath.make_preferred();
 
     if (!std::filesystem::exists(filePath / "device"))
@@ -238,7 +238,42 @@ void NetworkData::Get()
     std::getline(file, vendorId);
     file.close();
 
+    filePath = "/"; 
+    filePath = filePath / "usr/share/misc/pci.ids";
+    filePath.make_preferred();
+
+    if (!std::filesystem::exists(filePath))
+    {
+        std::cout << "no path found at " << filePath;
+        return;
+    }
+
+    std::string vendorName = "";
+    std::string deviceName = "";
+
+    file.open(filePath);
+    std::string cpVendorId;
+    if (vendorId[0] == '0' && vendorId[1] == 'x')
+    {
+        cpVendorId = vendorId.substr(2);
+    }
+    std::string line = "";
+    while (std::getline(file, line))
+    {
+        if (line.length() < cpVendorId.length()) continue;
+        if (line[0] == '#') continue;
+        if (line[0] == cpVendorId[0] && line[1] == cpVendorId[1] && line[2] == cpVendorId[2] && line[3] == cpVendorId[3])
+        {
+            int i = 4;
+            while (line[i] == ' ') i++;
+            vendorName = line.substr(i);
+            break;
+        }
+    }
+    file.close();
+
     std::cout << "deviceId: " << deviceId << " vendorId: " << vendorId << std::endl;
+    std::cout << "vendor name: " << vendorName << std::endl;
 }
 
 #endif
