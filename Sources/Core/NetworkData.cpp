@@ -289,46 +289,32 @@ void NetworkData::Get()
     std::cout << "deviceId: " << deviceId << " vendorId: " << vendorId << std::endl;
     std::cout << "vendor name: " << vendorName << " device name: " << deviceName << std::endl;
 
-    struct udev* udev = udev_new();
-    if (!udev) {
-        std::cerr << "udev_new failed\n";
-        return 1;
+    //::path pathToNet = ""
+
+
+    std::filesystem::path dev_path = std::filesystem::read_symlink("/sys/class/net/" + targetNetwork + "/device");
+    std::filesystem::path current = std::filesystem::absolute(dev_path);
+
+    // Walk up until we find a PCI device
+    while (true) {
+        if (std::filesystem::exists(current / "vendor") && std::filesystem::exists(current / "device")) {
+            // Read vendor
+            std::ifstream vendor_file(current / "vendor");
+            std::ifstream device_file(current / "device");
+            std::string vendor, device;
+            std::getline(vendor_file, vendor);
+            std::getline(device_file, device);
+            std::cout << "vendor=" << vendor << "\n";
+            std::cout << "device=" << device << "\n";
+            break;
+        }
+
+        if (current.has_parent_path())
+            current = current.parent_path();
+        else {
+            std::cerr << "PCI device not found\n";
+            break;
+        }
     }
-
-    // Get the net device
-    struct udev_device* netdev =
-        udev_device_new_from_subsystem_sysname(udev, "net", targetNetwork.c_str());
-    if (!netdev) {
-        std::cerr << "net device not found\n";
-        udev_unref(udev);
-        return 1;
-    }
-
-    // Walk up to the parent PCI device
-    struct udev_device* pcidev =
-        udev_device_get_parent_with_subsystem_devtype(
-            netdev, "pci", nullptr);
-
-    if (!pcidev) {
-        std::cerr << "no PCI parent (not a PCI NIC)\n";
-        udev_device_unref(netdev);
-        udev_unref(udev);
-        return 1;
-    }
-
-    const char* vendor = udev_device_get_sysattr_value(pcidev, "vendor");
-    const char* device = udev_device_get_sysattr_value(pcidev, "device");
-
-    if (vendor && device) {
-        std::cout << "vendor=" << vendor << "\n";
-        std::cout << "device=" << device << "\n";
-    }
-    else {
-        std::cerr << "PCI IDs missing\n";
-    }
-
-    udev_device_unref(netdev);
-    udev_unref(udev);
-}
 
 #endif
