@@ -271,6 +271,7 @@ void NetworkData::Get()
         if (line[0] == '#') continue;
         if (line[0] != '\t')
         {
+            std::cout << line << std::endl;
             deviceName = "ERROR";
             break;
         }
