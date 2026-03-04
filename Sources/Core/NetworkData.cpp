@@ -150,7 +150,6 @@ void NetworkData::Get()
     }
 
     //Get the target Network
-    std::string targetNetwork = "";
     std::ifstream file("/proc/net/route");
     std::string line = "";
     while (std::getline(file, line)) {
@@ -161,7 +160,7 @@ void NetworkData::Get()
         iss >> iface >> std::hex >> dest >> gateway;
         if (dest == 0) {   // default route
             file.close();
-            targetNetwork = iface;
+            adapterName = iface;
 
             struct in_addr gw {};
             gw.s_addr = gateway;
@@ -169,11 +168,15 @@ void NetworkData::Get()
         }
     }
     file.close();
-    
+
+    if (adapterName == "")
+    {
+        return;
+    }
 
     for (ifa = ifaddr; ifa != nullptr; ifa = ifa->ifa_next) {
         if (!ifa->ifa_addr) continue;
-        if (ifa->ifa_name != targetNetwork) continue;
+        if (ifa->ifa_name != adapterName) continue;
 
         int family = ifa->ifa_addr->sa_family;
 
@@ -214,7 +217,7 @@ void NetworkData::Get()
 
     std::filesystem::path netPath = "/sys/class/net";
     netPath.make_preferred();
-    std::filesystem::path devPath = std::filesystem::read_symlink(netPath / targetNetwork);
+    std::filesystem::path devPath = std::filesystem::read_symlink(netPath / adapterName);
     devPath = std::filesystem::canonical(netPath / devPath);
 
     std::filesystem::path targetPath = "";
