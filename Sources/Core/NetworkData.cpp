@@ -136,7 +136,6 @@ void NetworkData::Get()
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
-#include <map>
 
 #include <sstream>
 #include <filesystem>
@@ -216,43 +215,77 @@ void NetworkData::Get()
 
     // /usr/share/misc/pci.ids
 
-    std::filesystem::path filePath = "/";
-    filePath = filePath / "sys/class/net" / targetNetwork / "device";
-    filePath.make_preferred();
+    std::string targetNetwork = "ens6";
+    std::filesystem::path orin_path = "/sys/class/net/";
+    std::filesystem::path dev_path = std::filesystem::read_symlink(orin_path / targetNetwork);
+    dev_path = std::filesystem::canonical(orin_path / dev_path);
 
-    if (!std::filesystem::exists(filePath / "device"))
+    std::filesystem::path path_to_device = "";
+
+    std::cout << dev_path << std::endl;
+    if (std::filesystem::exists(dev_path / "device") && std::filesystem::directory_entry(dev_path / "device").is_regular_file())
+        path_to_device = dev_path / "device";
+    while (dev_path != "/")
     {
-        std::cout << "no path to device found at " << filePath / "device";
-        return;
+        dev_path = dev_path.parent_path();
+        std::cout << dev_path << std::endl;
+        if (std::filesystem::exists(dev_path / "device") && std::filesystem::directory_entry(dev_path / "device").is_regular_file())
+            path_to_device = dev_path / "device";
     }
+
+    std::cout << "must probable location is :\n" << path_to_device << std::endl;
+
+    return 0;
+
+    std::filesystem::path netPath = "/sys/class/net";
+    netPath.make_preferred();
+    std::filesystem::path devPath = std::filesystem::read_symlink(netPath / targetNetwork);
+    devPath = std::filesystem::canonical(netPath / devPath);
+
+    std::filesystem::path targetPath = "";
+
+    while (devPath != "/")
+    {
+        std::filesystem::path devPathDevice = devPath / "device"; //used to search to path to the good deviceId file
+        if (std::filesystem::exists(devPathDevice) && std::filesystem::directory_entry(devPathDevice).is_regular_file())
+            targetPath = devPath;
+        devPath = devPath.parent_path();
+    }
+
+    if (targetPath == "")
+        return;
 
     std::string vendorId = "";
     std::string deviceId = "";
 
-    // /sys/class/net/ + targetNetwork + /device/device
-    std::ifstream file(filePath / "device");
+    //no check on this path because the target path comes from finding device
+    std::ifstream file(targetPath / "device");
     std::getline(file, deviceId);
     file.close();
 
-    // /sys/class/net/ + targetNetwork + /device/vendor
-    file.open(filePath / "vendor");
+
+    if (!std::filesystem::exists(targetPath / "vendor"))
+    {
+        return;
+    }
+
+    file.open(targetPath / "vendor");
     std::getline(file, vendorId);
     file.close();
 
-    filePath = "/";
-    filePath = filePath / "usr/share/misc/pci.ids";
-    filePath.make_preferred();
+    devPath = "/usr/share/misc/pci.ids";
+    devPath.make_preferred();
 
-    if (!std::filesystem::exists(filePath))
+    if (!std::filesystem::exists(devPath))
     {
-        std::cout << "no path found at " << filePath;
+        std::cout << "no path found at " << devPath << "\nplease make sure to have pci.ids!";
         return;
     }
 
     std::string vendorName = "";
     std::string deviceName = "";
 
-    file.open(filePath);
+    file.open(devPath);
     std::string line = "";
     while (std::getline(file, line))
     {
@@ -286,32 +319,10 @@ void NetworkData::Get()
     }
     file.close();
 
-    std::cout << "deviceId: " << deviceId << " vendorId: " << vendorId << std::endl;
+    std::cout << "vendorId: " << vendorId << " deviceId: " << deviceId << std::endl;
     std::cout << "vendor name: " << vendorName << " device name: " << deviceName << std::endl;
 
-    //::path pathToNet = ""
+    name = vendorName + " " + deviceName;
 
-
-    std::filesystem::path dev_path = std::filesystem::read_symlink("/sys/class/net/" + targetNetwork + "/device");
-    std::filesystem::path current = std::filesystem::absolute(dev_path);
-
-    std::map<std::string, std::vector<std::filesystem::path>> symlinks;
-
-    for (auto& entry : std::filesystem::recursive_directory_iterator(current)) {
-        if (std::filesystem::is_symlink(entry.symlink_status())) {
-            std::string name = entry.path().filename().string();
-            symlinks[name].push_back(entry.path());
-        }
-    }
-
-    // Print only names that have duplicates
-    for (const auto& [name, paths] : symlinks) {
-        if (paths.size() > 1) {
-            std::cout << "Symlinks named '" << name << "':\n";
-            for (const auto& p : paths) {
-                std::cout << "  " << p << " -> " << std::filesystem::read_symlink(p) << "\n";
-            }
-        }
-    }
 }
 #endif
