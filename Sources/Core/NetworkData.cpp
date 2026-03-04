@@ -211,32 +211,6 @@ void NetworkData::Get()
 
     freeifaddrs(ifaddr);
 
-    //use this to get name 
-
-    // /usr/share/misc/pci.ids
-
-    std::string targetNetwork = "ens6";
-    std::filesystem::path orin_path = "/sys/class/net/";
-    std::filesystem::path dev_path = std::filesystem::read_symlink(orin_path / targetNetwork);
-    dev_path = std::filesystem::canonical(orin_path / dev_path);
-
-    std::filesystem::path path_to_device = "";
-
-    std::cout << dev_path << std::endl;
-    if (std::filesystem::exists(dev_path / "device") && std::filesystem::directory_entry(dev_path / "device").is_regular_file())
-        path_to_device = dev_path / "device";
-    while (dev_path != "/")
-    {
-        dev_path = dev_path.parent_path();
-        std::cout << dev_path << std::endl;
-        if (std::filesystem::exists(dev_path / "device") && std::filesystem::directory_entry(dev_path / "device").is_regular_file())
-            path_to_device = dev_path / "device";
-    }
-
-    std::cout << "must probable location is :\n" << path_to_device << std::endl;
-
-    return 0;
-
     std::filesystem::path netPath = "/sys/class/net";
     netPath.make_preferred();
     std::filesystem::path devPath = std::filesystem::read_symlink(netPath / targetNetwork);
@@ -272,6 +246,9 @@ void NetworkData::Get()
     file.open(targetPath / "vendor");
     std::getline(file, vendorId);
     file.close();
+
+    //use this to get name 
+    // /usr/share/misc/pci.ids
 
     devPath = "/usr/share/misc/pci.ids";
     devPath.make_preferred();
