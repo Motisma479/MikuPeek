@@ -296,9 +296,6 @@ void NetworkData::Get()
     }
     file.close();
 
-    std::cout << "vendorId: " << vendorId << " deviceId: " << deviceId << std::endl;
-    std::cout << "vendor name: " << vendorName << " device name: " << deviceName << std::endl;
-
     name = vendorName + " " + deviceName;
 
 }
