@@ -140,25 +140,6 @@ void NetworkData::Get()
 #include <sstream>
 #include <filesystem>
 
-std::string GetUsedInterface() {
-    std::ifstream file("/proc/net/route");
-    std::string line;
-
-    while (std::getline(file, line)) {
-        std::istringstream iss(line);
-        std::string iface;
-        unsigned long dest;
-
-        iss >> iface >> std::hex >> dest;
-        if (dest == 0) {   // default route
-            file.close();
-            return iface;
-        }
-    }
-    file.close();
-    return "";
-}
-
 void NetworkData::Get()
 {
     struct ifaddrs* ifaddr, * ifa;
@@ -168,7 +149,27 @@ void NetworkData::Get()
         return;
     }
 
-    std::string targetNetwork = GetUsedInterface();
+    //Get the target Network
+    std::string targetNetwork = "";
+    std::ifstream file("/proc/net/route");
+    std::string line = "";
+    while (std::getline(file, line)) {
+        std::istringstream iss(line);
+        std::string iface;
+        unsigned long dest, gateway;
+
+        iss >> iface >> std::hex >> dest >> gateway;
+        if (dest == 0) {   // default route
+            file.close();
+            targetNetwork = iface;
+
+            struct in_addr gw {};
+            gw.s_addr = gateway;
+            defaultGateway = inet_ntoa(gw);
+        }
+    }
+    file.close();
+    
 
     for (ifa = ifaddr; ifa != nullptr; ifa = ifa->ifa_next) {
         if (!ifa->ifa_addr) continue;
@@ -233,7 +234,7 @@ void NetworkData::Get()
     std::string deviceId = "";
 
     //no check on this path because the target path comes from finding device
-    std::ifstream file(targetPath / "device");
+    file.open(targetPath / "device");
     std::getline(file, deviceId);
     file.close();
 
@@ -263,7 +264,6 @@ void NetworkData::Get()
     std::string deviceName = "";
 
     file.open(devPath);
-    std::string line = "";
     while (std::getline(file, line))
     {
         if (line.length() < (vendorId.length() - 2)) continue;
