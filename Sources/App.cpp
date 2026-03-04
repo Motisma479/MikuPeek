@@ -186,7 +186,7 @@ void App::NormalRender() const
 		<< "\n sockets       : " << _cpu.sockets
 		<< "\n physicalCores : " << _cpu.physicalCores
 		<< "\n logicalCores  : " << _cpu.logicalCores
-		<< "\n baseFrequency : " << (_cpu.baseFrequency >= 1000 ? std::format("{} GHz", (_cpu.baseFrequency / 1000.f)) : std::format("{} MHz", _cpu.baseFrequency)) << std::endl;
+		<< "\n baseFrequency : " << (_cpu.baseFrequency >= 1000 ? std::format("{:.3f} GHz", (_cpu.baseFrequency / 1000.f)) : std::format("{:.3f} MHz", _cpu.baseFrequency)) << std::endl;
 
 	UI::DrawHeader("RAM/Memory", _termData);
 	UI::ReduceByteValue(_ram.total, transformedValue, unit);
