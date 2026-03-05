@@ -37,6 +37,25 @@ void NetworkData::Get()
     NET_IFINDEX activeIndex = GetActiveInterfaceIndex();
     if (activeIndex == 0) return;
 
+
+    //use that to get flow information (not yet implemented)
+    //PMIB_IF_TABLE2 table;
+    //GetIfTable2(&table);
+    //for (ULONG i = 0; i < table->NumEntries; i++) {
+    //    auto& row = table->Table[i];
+    //    if (row.InterfaceIndex != activeIndex) continue;
+    //    //data since boot time
+    //    std::wcout << row.Alias
+    //        << L" RX=" << row.InOctets
+    //        << L" TX=" << row.OutOctets << std::endl;
+
+    //    //data limit
+    //    row.ReceiveLinkSpeed;
+    //    row.TransmitLinkSpeed;
+    //}
+    //FreeMibTable(table);
+
+
     ULONG size = 0;
     ULONG flags = GAA_FLAG_INCLUDE_PREFIX | GAA_FLAG_INCLUDE_GATEWAYS | GAA_FLAG_INCLUDE_ALL_INTERFACES | GAA_FLAG_SKIP_DNS_SERVER | GAA_FLAG_SKIP_MULTICAST;
     GetAdaptersAddresses(AF_UNSPEC, flags, nullptr, nullptr, &size);
@@ -49,7 +68,7 @@ void NetworkData::Get()
                 for (auto* ua = a->FirstUnicastAddress; ua; ua = ua->Next) {
                     if (!ua->Address.lpSockaddr) continue;
                     int family = ua->Address.lpSockaddr->sa_family;
-
+                    
                     if (family == AF_INET) {
                         wchar_t ip[INET_ADDRSTRLEN];
                         InetNtopW(AF_INET, &((sockaddr_in*)ua->Address.lpSockaddr)->sin_addr, ip, INET_ADDRSTRLEN);
@@ -140,25 +159,7 @@ void NetworkData::Get()
     }
 
     free(adapters);
-    /*
-    PMIB_IF_TABLE2 table;
-    GetIfTable2(&table);
-
-    for (ULONG i = 0; i < table->NumEntries; i++) {
-        auto& row = table->Table[i];
-        if (row.InterfaceIndex != activeIndex) continue;
-        //data since boot time
-        std::wcout << row.Alias
-            << L" RX=" << row.InOctets
-            << L" TX=" << row.OutOctets << std::endl;
-
-        //data limit
-        row.ReceiveLinkSpeed;
-        row.TransmitLinkSpeed;
-    }
-
-    FreeMibTable(table);
-    */
+    
 }
 
 #else

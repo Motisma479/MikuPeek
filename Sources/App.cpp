@@ -286,13 +286,14 @@ void App::FileRender() const
 
 	std::cout << "\n    ],\n    \"network\": {"
 	<< "\n      \"name\": \"" << _net.name
-	<< "\"\n      \"adapter_name\": \"" << _net.adapterName
-	<< "\"\n      \"dns_name\": \"" << _net.adapterName
-	<< "\"\n      \"connection_type\": \"" << _net.type
-	<< "\"\n      \"ipv6\": \"" << _net.ipv6Address
-	<< "\"\n      \"ipv4\": \"" << _net.ipv4Address
-	<< "\"\n      \"subnet_mask\": \"" << _net.subnetMask
-	<< "\"\n      \"default_gateway\": \"" << _net.defaultGateway
+	<< "\",\n      \"adapter_name\": \"" << _net.adapterName
+	<< "\",\n      \"ssid\": \"" << _net.ssid
+	<< "\",\n      \"dns_name\": \"" << _net.adapterName
+	<< "\",\n      \"connection_type\": \"" << _net.type
+	<< "\",\n      \"ipv6\": \"" << _net.ipv6Address
+	<< "\",\n      \"ipv4\": \"" << _net.ipv4Address
+	<< "\",\n      \"subnet_mask\": \"" << _net.subnetMask
+	<< "\",\n      \"default_gateway\": \"" << _net.defaultGateway
 	<< "\"\n    }"
 	<< "\n  },"
 	<< "\n  \"miku version\": \"" << MIKU_PEEK_VERSION
