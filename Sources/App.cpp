@@ -237,11 +237,11 @@ void App::NormalRender() const
 	std::cout << " name            : " << _net.name
 		<< "\n adapter name    : " << _net.adapterName << "\n";
 
-	if(_net.dnsName.length() != 0)
-		std::cout << " dns name        : " << _net.dnsName << "\n";
-
 	if (_net.ssid.length() != 0)
 		std::cout << " ssid            : " << _net.ssid << "\n";
+
+	if(_net.dnsName.length() != 0)
+		std::cout << " dns name        : " << _net.dnsName << "\n";
 
 	std::cout<< " connection type : " << _net.type << "\n";
 	
