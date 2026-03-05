@@ -208,8 +208,22 @@ void NetworkData::Get()
 
         if (type.length() == 0)
         {
-            //like for windows i am not sure of this.
-            type = ((ifa->ifa_flags & IN_LOOPBACKNET) ? "Loopback" : "Ethernet/WiFi");
+            if (ifa->ifa_flags & IFF_LOOPBACK)
+                return "Loopback";
+
+            if (std::filesystem::exists("/sys/class/net/" + adapterName + "/wireless"))
+                return "Wi-Fi";
+
+            if (std::filesystem::exists("/sys/class/net/" + adapterName + "/wireless"))
+                return "Wi-Fi";
+
+            if (std::filesystem::exists("/sys/class/net/" + adapterName + "/tun_flags"))
+                return "VPN / Tunnel";
+
+            if (std::filesystem::exists("/sys/class/net/" + adapterName + "/bridge"))
+                return "Bridge";
+
+            return "Ethernet";
         }
     }
 
