@@ -1,4 +1,7 @@
+<img width="128" height="96" alt="miku_big" src="https://github.com/user-attachments/assets/32f282e5-f690-47bc-b36c-ccf75e0c7e2c" />
+
 # MikuPeek
+
 MikuPeek is a small Miku–themed performance monitoring tool for the command line.
 
 It is written in [![C++20](https://img.shields.io/badge/C%2B%2B-v20-blue)](https://isocpp.org/) and displays system performance information directly from the terminal.
