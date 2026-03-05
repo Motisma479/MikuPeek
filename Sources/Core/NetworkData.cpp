@@ -240,22 +240,22 @@ void NetworkData::Get()
 
         if (type.length() == 0)
         {
-            if (ifa->ifa_flags & IFF_LOOPBACK)
-                return "Loopback";
+            if (ifa->ifa_flags & IN_LOOPBACKNET)
+                type = "Loopback";
 
             if (std::filesystem::exists("/sys/class/net/" + adapterName + "/wireless"))
-                return "Wi-Fi";
+                type = "Wi-Fi";
 
             if (std::filesystem::exists("/sys/class/net/" + adapterName + "/wireless"))
-                return "Wi-Fi";
+                type = "Wi-Fi";
 
             if (std::filesystem::exists("/sys/class/net/" + adapterName + "/tun_flags"))
-                return "VPN / Tunnel";
+                type = "VPN / Tunnel";
 
             if (std::filesystem::exists("/sys/class/net/" + adapterName + "/bridge"))
-                return "Bridge";
+                type = "Bridge";
 
-            return "Ethernet";
+            type = "Ethernet";
         }
     }
 
