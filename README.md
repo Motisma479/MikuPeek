@@ -1,10 +1,33 @@
 # MikuPeek
-### command parameter:
+MikuPeek is a small Miku–themed performance monitoring tool for the command line.
+
+It is written in [![C++20](https://img.shields.io/badge/C%2B%2B-v20-blue)](https://isocpp.org/) and displays system performance information directly from the terminal.
+
+## Features
+MikuPeek can display information about:
+- CPU
+- RAM
+- Disk
+- GPU
+- Network
+
+## Command Parameters:
 |Short Verions|Long Version |Description                                           |
 |-------------|-------------|------------------------------------------------------|
 |-h           |--help       |Show the help menu.                                   |
-|-u <unit>    |--unit <unit>|Select units: standard (K), metric (℃), imperial (℉).|
+|-u <unit>    |--unit <unit>|Select units: `standard (K)`, `metric (℃)`, `imperial (℉)`.|
 |-v           |--version    |Show the tool version.                                |
 |-w           |--white      |The tool wont use color.                              |
 
-additionaly using command redirector `miku > out.json` will output the data with a json formating.
+## JSON Output
+You can redirect the output to a file to obtain JSON-formatted data:
+``` bash
+miku > out.json
+```
+This will export the collected system information in JSON format instead of the standard terminal display.
+
+## Disclaimer
+Aside from its name, ASCII logo, and color palette, it has no connection to Hatsune Miku or Crypton Future Media, Inc.  
+
+This project is not affiliated with, endorsed by, or associated with Crypton Future Media, Inc.  
+It is a non-commercial fan work.
