@@ -104,6 +104,37 @@ void NetworkData::Get()
                 case IF_TYPE_TUNNEL:          type = "Tunnel"; break;
                 default:                      type = "Other";
                 }
+
+                HANDLE hClient;
+                DWORD version;
+                GUID guid;
+                IIDFromString(
+                    std::wstring(a->AdapterName, a->AdapterName + strlen(a->AdapterName)).c_str(),
+                    &guid
+                );
+
+                if (WlanOpenHandle(2, nullptr, &version, &hClient)
+                    == ERROR_SUCCESS)
+                {
+                    DWORD sizeSsid = 0;
+                    PWLAN_CONNECTION_ATTRIBUTES attr = nullptr;
+
+                    if (WlanQueryInterface(hClient, &guid, wlan_intf_opcode_current_connection, nullptr, &sizeSsid, (PVOID*)&attr, nullptr)
+                        == ERROR_SUCCESS)
+                    {
+                        const auto& ssidW = attr->wlanAssociationAttributes.dot11Ssid;
+
+                        ssid = std::string(
+                            reinterpret_cast<const char*>(ssidW.ucSSID),
+                            ssidW.uSSIDLength
+                        );
+
+                        WlanFreeMemory(attr);
+                    }
+
+                    WlanCloseHandle(hClient, nullptr);
+                }
+
             }
         }
     }

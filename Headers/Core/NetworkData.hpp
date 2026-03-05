@@ -6,6 +6,7 @@ public:
 	std::string name = "";
 	std::string adapterName = "";
 	std::string dnsName = "";
+	std::string ssid = "";
 	std::string type = "";
 	std::string ipv6Address = "";
 	std::string ipv4Address = "";

@@ -235,9 +235,15 @@ void App::NormalRender() const
 
 	UI::DrawHeader("Network", _termData);
 	std::cout << " name            : " << _net.name
-		<< "\n adapter name    : " << _net.adapterName
-		<< "\n dns name        : " << _net.dnsName
-		<< "\n connection type : " << _net.type << "\n";
+		<< "\n adapter name    : " << _net.adapterName << "\n";
+
+	if(_net.dnsName.length() != 0)
+		std::cout << " dns name        : " << _net.dnsName << "\n";
+
+	if (_net.ssid.length() != 0)
+		std::cout << " ssid            : " << _net.ssid << "\n";
+
+	std::cout<< " connection type : " << _net.type << "\n";
 	
 	std::cout << " " << UI::AddPadding("ipv6 address    : ", _termData) << _net.ipv6Address
 		<< "\n " << UI::AddPadding("ipv4 address    : ", _termData) << _net.ipv4Address
