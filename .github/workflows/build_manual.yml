@@ -145,12 +145,15 @@ jobs:
         uses: actions/download-artifact@v7.0.0
         with:
           path: ${{github.workspace}}/artifacts/
-           
+     
+      - name: Shorten sha
+        uses: benjlevesque/short-sha@v3.0
+
       - name: Rename artifacts
         if: inputs.release == true
         run: |
           VERSION="${{ inputs.version }}"
-          HASH="${{ github.sha }}"
+          HASH="${{ env.SHA }}"
           for f in ${{github.workspace}}/artifacts/*; do
             new="${f//$HASH/$VERSION}"
             echo "Renaming $f → $new"
