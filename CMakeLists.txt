@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 set (CMAKE_CXX_STANDARD 20)
 add_compile_definitions(MIKU_PEEK_VERSION="0.0.0")
 
